@@ -44,3 +44,30 @@ The code that your bot runs will go inside your command's `execute()` function. 
 | `extra.module_handler` | An instance of `core/js/ModuleHandler`, which gives the command access to the internals of ModBot. | Only passed if the module is a Core Module |
 | `extra.message_helper` | An instance of `core/js/MessageHelper`, which includes helpful functions that deal with messages. You should ALWAYS use `MessageHelper.send()` to send messages, rather than `message.channel.send()`. This helps to ensure that the bot doesn't run into rate limit issues, or crash because the message is too large. | Always passed |
 | `extra.state` | This is the state object related to this command and user. See [[Saved-State System]] for more info. | Only passed if `has_state == true` |
+
+## Logging
+ModBot uses the `winston` NodeJS module for all of its logging needs. This allows us to keep logs in files, as well as in the console, and it has a ton of other useful features.
+
+Whenever you want to log something, please do not use `console.log` or `console.error`. Instead, you should use the Winston logging functions. If you are familiar with Winston, you'll know that you need a `Logger` object in order to be able to log anything. This can be found inside your command itself! Access the logger using `this.logger`.
+
+Here are basic functions that you may need to use for the logger:
+```javascript
+//To log at different levels
+this.logger.log('error', 'This is an error!');
+this.logger.log('warn', 'This is a warning.');
+this.logger.log('info', 'This is info.');
+this.logger.log('debug', 'This is a debug log statement');
+
+//There are also shortcut functions
+this.logger.error("This is an error");
+this.logger.warn("This is a warning");
+this.logger.info("This is an info log");
+this.logger.debug("This is a debug log");
+
+//You can also pass any data or objects you want and they will be printed
+this.logger.info("This is an info log", { someData: "Here is a string", someMoreData: 12345 });
+
+//Sometimes the above doesn't work like you'd expect it to. I think it's a bug.
+//To get around this, pass everything as one object, and use "message" for the text.
+this.logger.info({ message: "This is an info log", someData: "Here is a string", someMoreData: 12345 });
+```
