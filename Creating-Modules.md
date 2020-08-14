@@ -24,7 +24,7 @@ Creating a new module is simple. First, you'll want to create a new directory in
 | enabled | Controls the module being enabled for the entire bot. If set to false, the module will not load even if a specific server has it enabled. | `true|false` |
 | commands_directory | The name of the directory command files are placed in, relative to the module folder. | Name of directory (no ending '/') |
 | command_prefix | The prefix that will be used for commands in this module. It can be any character or sequence of characters, as long as there are no spaces. | Any sequence of characters (ex: "/", "!", "<asdf^-") |
-| is_core | Determines whether this module is a 'Core Module' (more info below) | `true|false` |
+| is_core | Determines whether this module is a 'Core Module' (more info below) | `true\|false` |
 | event_handler | Gives the location of the JavaScript file that handles events for this module. If you do not require an event handler for your module, set this to `false`. | Any string, or `false` |
 
 Once you've set up your `bot_module.json`, you'll need to create the directory where your command files will be stored. This will be named whatever you put in your `bot_module.json`, but generally we just use `commands/`.
