@@ -71,3 +71,5 @@ this.logger.info("This is an info log", { someData: "Here is a string", someMore
 //To get around this, pass everything as one object, and use "message" for the text.
 this.logger.info({ message: "This is an info log", someData: "Here is a string", someMoreData: 12345 });
 ```
+
+The log files are stored in `ModBot/logs/`.
